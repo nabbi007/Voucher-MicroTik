@@ -12,6 +12,11 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+    public const ROLE_SUPER_ADMIN = 'super_admin';
+    public const ROLE_VENDOR = 'vendor';
+    public const STATUS_ACTIVE = 'ACTIVE';
+    public const STATUS_SUSPENDED = 'SUSPENDED';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -20,7 +25,14 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
         'password',
+        'role',
+        'status',
+        'wallet_balance',
+        'pin',
+        'pin_failed_attempts',
+        'pin_locked_until',
     ];
 
     /**
@@ -30,6 +42,7 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
+        'pin',
         'remember_token',
     ];
 
@@ -40,5 +53,15 @@ class User extends Authenticatable
      */
     protected $casts = [
         'email_verified_at' => 'datetime',
+        'pin_locked_until' => 'datetime',
+        'wallet_balance' => 'decimal:2',
     ];
+
+    /**
+     * Check if the account is suspended.
+     */
+    public function isSuspended(): bool
+    {
+        return $this->status === self::STATUS_SUSPENDED;
+    }
 }

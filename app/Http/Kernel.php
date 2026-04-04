@@ -63,5 +63,8 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'active.user' => \App\Http\Middleware\EnsureUserIsActive::class,
+        'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+        'vendor.pin.set' => \App\Http\Middleware\EnsureVendorPinIsSet::class,
     ];
 }
