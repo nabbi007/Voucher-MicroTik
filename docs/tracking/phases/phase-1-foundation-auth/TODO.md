@@ -6,7 +6,7 @@ Goal: deliver secure Admin/Vendor auth, vendor onboarding, suspension controls, 
 
 - [x] Implement Admin login endpoint with Sanctum token issuance (US-101).
 - [x] Add login rate limiting (5 attempts / 15 minutes) for Admin and Vendor auth (US-101, US-104).
-- [ ] Redirect authenticated Admin users to dashboard with secure session handling (US-101).
+- [x] Redirect authenticated Admin users to dashboard with secure session handling (US-101).
 - [x] Build Admin vendor-creation flow (name, phone, email, temporary password) with full validation (US-102).
 - [x] Enforce unique vendor email and phone constraints (US-102).
 - [x] Initialize vendor status as `ACTIVE` and wallet balance as `0.00` on creation (US-102).

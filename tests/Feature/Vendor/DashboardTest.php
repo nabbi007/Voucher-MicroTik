@@ -57,4 +57,31 @@ class DashboardTest extends TestCase
         $response->assertForbidden()
             ->assertJsonPath('success', false);
     }
+
+    public function test_vendor_can_access_dashboard_using_token_issued_in_cookie(): void
+    {
+        $vendor = User::factory()->create([
+            'role' => User::ROLE_VENDOR,
+            'status' => User::STATUS_ACTIVE,
+            'pin' => bcrypt('1234'),
+            'password' => bcrypt('Password123!'),
+        ]);
+
+        $loginResponse = $this->postJson('/api/auth/login', [
+            'email' => $vendor->email,
+            'password' => 'Password123!',
+            'device_name' => 'cookie-device',
+        ]);
+
+        $cookie = $loginResponse->getCookie('access_token', false);
+        $this->assertNotNull($cookie);
+
+        $dashboardResponse = $this->withHeaders([
+            'Authorization' => 'Bearer '.urldecode($cookie->getValue()),
+        ])
+            ->getJson('/api/vendor/dashboard');
+
+        $dashboardResponse->assertOk()
+            ->assertJsonPath('success', true);
+    }
 }

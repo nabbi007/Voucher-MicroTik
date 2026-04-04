@@ -10,3 +10,7 @@
   - Date: 2026-04-04
   - Owner: Codex + user
   - Notes: Configured local MySQL (`communitywifi`, `communitywifi_test`) with root password; implemented Admin vendor onboarding API with validation and SMS notification hook; implemented suspend/reactivate API; added audit_logs entity + service with vendor status logging; implemented vendor PIN setup/update/verify flows with 3-fail lock for 10 minutes; enforced PIN setup before vendor dashboard access; set Sanctum token expiry to 30 minutes; added and passed 11 feature tests.
+- [x] Session 3 login redirect and HTTP-only cookie behavior completed.
+  - Date: 2026-04-04
+  - Owner: Codex + user
+  - Notes: Added login response role-based redirect target (`/admin/dashboard` or `/vendor/dashboard`), issued Sanctum token in HTTP-only `access_token` cookie, added cookie-to-bearer middleware for API requests, added dashboard routes, and expanded tests. Phase 1 checklist is now fully checked.

@@ -13,7 +13,7 @@ Source: `CommunityWiFi_Requirements_v2.pdf` (analyzed on 2026-04-04)
 
 ## Current Status
 
-- Phase 1: In progress (all backend acceptance items complete except admin dashboard redirect/cookie-session behavior).
+- Phase 1: Complete.
 - Phase 2-6: Not started.
 
 ## How to use

@@ -27,14 +27,33 @@ class LoginTest extends TestCase
         $response->assertOk()
             ->assertJsonPath('success', true)
             ->assertJsonPath('data.user.id', $vendor->id)
+            ->assertJsonPath('data.redirect_to', '/vendor/dashboard')
+            ->assertCookie('access_token')
             ->assertJsonStructure([
                 'success',
                 'data' => [
-                    'token',
                     'user' => ['id', 'name', 'email', 'role', 'status'],
+                    'redirect_to',
                 ],
                 'message',
             ]);
+    }
+
+    public function test_admin_login_returns_admin_dashboard_redirect(): void
+    {
+        $admin = User::factory()->superAdmin()->create([
+            'password' => bcrypt('Password123!'),
+        ]);
+
+        $response = $this->postJson('/api/auth/login', [
+            'email' => $admin->email,
+            'password' => 'Password123!',
+            'device_name' => 'admin-device',
+        ]);
+
+        $response->assertOk()
+            ->assertJsonPath('data.redirect_to', '/admin/dashboard')
+            ->assertCookie('access_token');
     }
 
     public function test_suspended_user_cannot_login(): void
@@ -76,4 +95,3 @@ class LoginTest extends TestCase
             ->assertJsonPath('success', false);
     }
 }
-
