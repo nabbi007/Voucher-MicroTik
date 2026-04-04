@@ -26,5 +26,37 @@ class SmsNotificationService
             ),
         ]);
     }
-}
 
+    /**
+     * Send top-up failure SMS.
+     */
+    public function sendTopUpFailure(User $vendor, string $reference, string $reason): void
+    {
+        Log::channel('stack')->info('Wallet top-up failure SMS prepared', [
+            'vendor_id' => $vendor->id,
+            'phone' => $vendor->phone,
+            'message' => sprintf(
+                'Top-up failed. Ref: %s. Reason: %s',
+                $reference,
+                $reason
+            ),
+        ]);
+    }
+
+    /**
+     * Send manual wallet adjustment SMS.
+     */
+    public function sendWalletAdjustment(User $vendor, string $type, float $amount, string $reason): void
+    {
+        Log::channel('stack')->info('Wallet adjustment SMS prepared', [
+            'vendor_id' => $vendor->id,
+            'phone' => $vendor->phone,
+            'message' => sprintf(
+                'Wallet %s of %.2f applied. Reason: %s',
+                $type,
+                $amount,
+                $reason
+            ),
+        ]);
+    }
+}

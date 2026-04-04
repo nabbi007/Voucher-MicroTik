@@ -2,10 +2,15 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\Admin\VoucherPackageController;
 use App\Http\Controllers\Api\Admin\VendorManagementController;
+use App\Http\Controllers\Api\Admin\WalletAdjustmentController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\Vendor\DashboardController;
 use App\Http\Controllers\Api\Vendor\PinController;
+use App\Http\Controllers\Api\Vendor\VoucherPackageStoreController;
+use App\Http\Controllers\Api\Vendor\WalletController;
+use App\Http\Controllers\Api\Webhooks\PaystackWebhookController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +32,8 @@ Route::prefix('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->middleware(['auth:sanctum', 'active.user']);
 });
 
+Route::post('/webhooks/paystack', [PaystackWebhookController::class, 'handle'])->middleware('throttle:5,1');
+
 Route::prefix('vendor')
     ->middleware(['auth:sanctum', 'active.user', 'role:vendor'])
     ->group(function () {
@@ -36,6 +43,9 @@ Route::prefix('vendor')
 
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->middleware('vendor.pin.set');
+        Route::get('/packages', [VoucherPackageStoreController::class, 'index']);
+        Route::post('/wallet/topups', [WalletController::class, 'initiateTopUp']);
+        Route::get('/wallet/transactions', [WalletController::class, 'transactions']);
     });
 
 Route::prefix('admin')
@@ -43,4 +53,8 @@ Route::prefix('admin')
     ->group(function () {
         Route::post('/vendors', [VendorManagementController::class, 'store']);
         Route::patch('/vendors/{vendor}/status', [VendorManagementController::class, 'updateStatus']);
+        Route::get('/packages', [VoucherPackageController::class, 'index']);
+        Route::post('/packages', [VoucherPackageController::class, 'store']);
+        Route::patch('/packages/{package}', [VoucherPackageController::class, 'update']);
+        Route::post('/vendors/{vendor}/wallet-adjustments', [WalletAdjustmentController::class, 'store']);
     });

@@ -14,7 +14,9 @@ Source: `CommunityWiFi_Requirements_v2.pdf` (analyzed on 2026-04-04)
 ## Current Status
 
 - Phase 1: Complete.
-- Phase 2-6: Not started.
+- Phase 2: Complete.
+- Phase 3: Complete.
+- Phase 4-6: Not started.
 
 ## How to use
 
