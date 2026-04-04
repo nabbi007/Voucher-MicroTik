@@ -18,9 +18,9 @@ Route::get('/', function () {
 });
 
 Route::get('/admin/dashboard', function () {
-    return view('welcome');
+    return view('dashboards.admin');
 });
 
 Route::get('/vendor/dashboard', function () {
-    return view('welcome');
+    return view('dashboards.vendor');
 });
